@@ -3,3 +3,7 @@ Read docs/PRD.md, docs/DECISIONS.md, docs/WORKFLOW.md, docs/DESIGN_SYSTEM.md and
 
 ## Mobile PWA scope (2026-12-08)
 Visitin is a phone-first installable PWA, not a desktop dashboard. This supersedes any earlier desktop layout requirements. Use a single mobile app shell, compact app bar, bottom navigation, safe-area insets, mobile list rows, full-screen detail/forms and bottom sheets for filters/actions. No desktop sidebar or desktop-specific dashboard/table layouts. On wider screens retain the same mobile shell centered with a proposed max width of 480px. Use actual shadcn/ui primitives with Vercel-inspired tokens, light/dark/system, minimum 44px touch targets, keyboard-safe forms, standalone manifest and online-first service worker caching static assets only. Test Android/iOS installation and mobile viewport behavior; do not claim installation support until verified.
+
+
+## Active team (supersedes earlier two-agent model)
+FE, BE and Tech Lead & QA Integrator are the three active roles. Read agents/TECH_LEAD_QA.md and tasks/QA_INTEGRATION.md for review gates. QA owns integration evidence and next-task coordination; FE/BE own implementation. Product Owner approves business decisions and merges. No agent may claim unverified checks or automatically merge.
