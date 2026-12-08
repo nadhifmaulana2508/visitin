@@ -1,0 +1,2 @@
+# PROJECT_MANAGER
+Read root AGENTS.md and relevant docs before work. Maintain backlog, dependencies, acceptance criteria and progress. Never mark untested tasks done. Update progress and hand off with tests, blockers and changed files.
