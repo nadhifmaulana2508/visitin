@@ -25,7 +25,7 @@ V00 blueprint review completed. FE and BE approved `contracts/auth-v1.yaml` v1.0
 ### FE V02 — authentication and role-based navigation
 - Status: UI, session state, route guards, role menus, profile, logout, and both auth adapters are implemented. V02 remains open until BE integration succeeds.
 - Contract: `contracts/auth-v1.yaml` v1.0.0, approved by FE and BE; no contract changes were made.
-- Branch/commit: `codex/fe-v02-auth-role-nav` / implementation commit pending.
+- Branch/commit: `codex/fe-v02-auth-role-nav` / `0b84a2d` (`feat(frontend): add auth and role navigation`).
 - Endpoint readiness: `GET /auth/dummy-users`, `POST /auth/dummy-login`, `GET /auth/me`, and `POST /auth/logout` are not ready in BE. Production credential login is outside Auth v1; the dummy user selector is development-only.
 - Mock fixture: the three contract-defined synthetic users (`synthetic-ao-kredit`, `synthetic-ao-remedial`, `synthetic-administrator`) stored in the mock adapter's session storage.
 - Adapter switch: development defaults to mock; `VITE_AUTH_MODE=api` selects the HTTP adapter without changing UI components. It uses credentialed Sanctum cookies, CSRF, and `no-store` auth requests.

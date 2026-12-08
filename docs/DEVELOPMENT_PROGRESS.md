@@ -27,7 +27,7 @@ No backend runtime or production deployment has been verified by FE.
 - Next backend task: V02 dummy auth, RBAC, and assignment scope using the approved auth contract. Shared V01 remains open until FE visual QA is complete.
 
 ## 2026-12-08 — FE V02 authentication and role navigation (integration pending)
-- Branch: `codex/fe-v02-auth-role-nav`; commit hash is recorded in `tasks/HANDOFF.md` after the implementation commit.
+- Branch/commit: `codex/fe-v02-auth-role-nav` / `0b84a2d`.
 - Added the login page and development-only synthetic user selector. The development default uses a mock adapter; `VITE_AUTH_MODE=api` selects the Auth v1 HTTP adapter without changing UI components.
 - Added session restoration and expired-session handling, protected routes, role-based bottom navigation for AO Kredit, AO Remedial, and Administrator, profile details, logout, loading/error/unauthorized states.
 - Reused the V01 app shell, theme tokens, shadcn/ui primitives, shared feedback states, and component showcase. Mobile shell remains capped at 480px; no desktop dashboard or sidebar was added.
