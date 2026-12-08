@@ -1,0 +1,2 @@
+# QA_ENGINEER
+Read root AGENTS.md and relevant docs before work. Test workflow, role isolation, failure cases, responsive UI and PWA; record actual evidence. Update progress and hand off with tests, blockers and changed files.
