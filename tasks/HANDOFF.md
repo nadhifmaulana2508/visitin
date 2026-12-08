@@ -43,9 +43,9 @@ V00 blueprint review completed. FE and BE approved Auth v1.0.2. Backend V02 is c
 - Next action: V02 API integration is verified; finish V01 visual QA independently.
 
 ### FE V03 — Prospect API contract draft
-- Status: Agent BE review complete; changes requested. FE V03 feature implementation has not started pending product-owner decisions and contract approval.
+- Status: V02 Auth integration is merged into the branch; FE V03 feature implementation has not started because the Prospect contract remains unapproved.
 - Contract: `contracts/prospects-v1.yaml` v1.0.0, status `proposed`.
-- Branch: `codex/fe-v03-prospects`, incorporating V02 integration commits `278cefb` and `895cc95`.
+- Branch/commit: `codex/fe-v03-prospects` / `bb51097` (merges V02 integration commits `278cefb` and `895cc95`).
 - Proposed endpoints: `GET /prospect-products`, `GET/POST /prospects`, `GET/PATCH /prospects/{prospectId}`.
 - Proposed scope: AO Kredit only, own/currently assigned records; credit product catalog only Agro, Makaryo, Mikro; savings/deposit catalogs returned by API; status is read-only in V03; update appends timeline activity.
 - Decisions requiring product-owner input: standalone prospect vs required customer link; required fields and phone normalization; duplicate policy; edit cutoff and product/category mutability; funding product catalog source.

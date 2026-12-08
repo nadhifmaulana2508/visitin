@@ -36,6 +36,7 @@ No backend production deployment has been verified by FE.
 - FE integration against the live local API passed for all three roles, session persistence, logout/401, roleless 403, and invalid CSRF 419. The local run used a temporary SQLite database to avoid touching the worktree's existing data.
 
 ## 2026-12-08 — FE V03 Prospect API contract (review in progress)
+- Branch: `codex/fe-v03-prospects` / `bb51097`; V02 integration commits are included.
 - Created draft `contracts/prospects-v1.yaml` v1.0.0 for product catalog, prospect list/search/filter, create, detail/timeline, and restricted updates.
 - Draft defines AO Kredit scope, API-fed product catalogs, and status as read-only in V03. The credit catalog names are Agro, Makaryo, and Mikro as specified; product identifiers remain API-owned.
 - Agent BE reviewed the draft and requested changes. FE incorporated the agreed technical corrections; implementation has not started while product-owner decisions remain open.
