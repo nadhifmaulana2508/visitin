@@ -1,0 +1,2 @@
+# API contract workflow
+Use docs/API_CONTRACT.md as initial endpoint inventory. Before each feature, FE and BE agree an OpenAPI schema, examples, authorization, validation and error responses. Store approved schemas in this directory. Mock fixtures must match the schema. No actual external endpoint is documented here. OpenAPI implementation pending V01/V02.
