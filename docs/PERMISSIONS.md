@@ -1,0 +1,2 @@
+# Permissions
+AO Kredit: own/assigned prospects, follow-ups, RAC, pipeline, verified closing, portfolio and visits. AO Remedial: assigned portfolio, tasks, visits and commitments. Administrator: master configuration, access and integration/audit monitoring; no automatic access to all customer data. Role menus are presentation only; enforce policies and scope server-side. Historical assignments retained.
