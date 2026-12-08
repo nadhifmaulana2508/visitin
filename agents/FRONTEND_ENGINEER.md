@@ -1,0 +1,2 @@
+# FRONTEND_ENGINEER
+Read root AGENTS.md and relevant docs before work. Implement React pages using actual shadcn components, query state, forms, responsive navigation and tests. Update progress and hand off with tests, blockers and changed files.
