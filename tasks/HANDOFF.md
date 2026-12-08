@@ -10,7 +10,7 @@ V00 blueprint review completed. FE and BE approved `contracts/auth-v1.yaml` v1.0
 - Endpoint readiness: `/api/v1` routing is registered.
 - Mock fixture: none required for the foundation task.
 - Tests: `composer test` passed (3 tests, 4 assertions); Pint passed; Composer validation passed with a missing-license warning; migrations passed locally on MariaDB 10.11.16.
-- Blockers: local database is MariaDB, not MySQL; the CI workflow targets MySQL 8.4 but has not run remotely.
+- Verification: backend CI passed migrations, tests, Composer validation, and Pint on MySQL 8.4 at commit `da88693`; see [GitHub Actions run](https://github.com/nadhifmaulana2508/visitin/actions/runs/48005805280). The local database remains MariaDB 10.11.16.
 - Next: Backend V02 dummy auth, RBAC, and scope using the approved auth contract.
 
 ### Backend V02 — dummy auth, RBAC and assignment scope
@@ -24,7 +24,7 @@ V00 blueprint review completed. FE and BE approved `contracts/auth-v1.yaml` v1.0
 - Login response (200): `{"data":{"id":"synthetic-ao-kredit","name":"Demo AO Kredit","role":{"code":"ao_kredit","label":"AO Kredit"}}}`. Authenticated user is `GET /auth/me`; logout is `POST /auth/logout` with the session cookie and CSRF header.
 - Mock fixture: three synthetic users with reserved `example.test` addresses and random unusable passwords; AO Kredit and AO Remedial receive a `BRANCH-DEMO` assignment, Administrator receives none. No real endpoints or credentials.
 - Tests: 18 feature tests / 95 assertions passed, including role/permission and active assignment middleware; Pint, Composer validation and MariaDB migrations passed. Evidence recorded in `docs/TEST_REPORT.md`.
-- Blockers: local MariaDB is not MySQL 8.4; CI's MySQL 8.4 job has not run. CSRF rejection (`419`) is handled by Sanctum but not exercised by the Laravel test suite because testing mode disables CSRF verification.
+- Verification gap: local DB is MariaDB 10.11.16; MySQL 8.4 CI passed at commit `da88693`. CSRF rejection (`419`) is handled by Sanctum but not exercised by the Laravel test suite because testing mode disables CSRF verification.
 - Next: FE completes V01 visual QA, then integrates V02 auth against contract v1.0.2.
 
 ### FE V01 — shared mobile UI foundation

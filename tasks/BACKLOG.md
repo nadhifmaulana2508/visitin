@@ -1,6 +1,6 @@
 # Backlog
 - [x] V00 Review blueprint and unresolved decisions
-- [ ] V01 Initialize Laravel, React, MySQL, shadcn and CI
+- [ ] V01 Initialize Laravel, React, MySQL, shadcn and CI (backend verified on MySQL 8.4; FE visual QA pending)
 - [ ] V02 Dummy auth, RBAC, scope and responsive shell (backend ready; FE integration pending)
 - [ ] V03 Credit and funding prospects
 - [ ] V04 Repeat follow-up and timeline

@@ -23,7 +23,7 @@ No backend runtime or production deployment has been verified by FE.
 - Initialized Laravel 13.45.0 under `backend/`, set the default DB connection to MySQL, registered the `/api/v1` route prefix, and added a backend CI workflow targeting MySQL 8.4.
 - No feature endpoints were exposed in V01; endpoint implementation starts only after the approved FE/BE contract.
 - Verification: `composer test` passed (3 tests, 4 assertions); `vendor/bin/pint --test` passed; `composer validate --no-check-publish` passed with a warning that no license is specified.
-- Database migration passed locally on MariaDB 10.11.16. The workflow's MySQL 8.4 job has not run remotely.
+- Database migration passed locally on MariaDB 10.11.16. Backend CI also passed on real MySQL 8.4 at commit `da88693`; see [GitHub Actions run](https://github.com/nadhifmaulana2508/visitin/actions/runs/48005805280).
 - Next backend task: V02 dummy auth, RBAC, and assignment scope using the approved auth contract. Shared V01 remains open until FE visual QA is complete.
 
 ## 2026-12-08 — BE V02 auth and authorization (backend complete; FE integration pending)
@@ -34,6 +34,6 @@ No backend runtime or production deployment has been verified by FE.
 - Registered role, permission, and record-assignment middleware. Assignment middleware denies access without a current matching assignment; collection endpoints must scope their query from the user's active assignments.
 - Dummy users are synthetic, use reserved `example.test` emails and random unusable passwords, and are seeded only in local/testing. No frontend files or real integrations were changed.
 - Verification: `composer test` passed (18 tests, 95 assertions); `vendor/bin/pint --test` passed; `composer validate --no-check-publish` passed with the existing missing-license warning.
-- Migrations, including the branch master, passed against the isolated `visitin_v01_test` database on local MariaDB 10.11.16. This is not evidence of an actual MySQL 8.4 run; backend CI has not run remotely.
+- Migrations, including the branch master, passed against the isolated `visitin_v01_test` database on local MariaDB 10.11.16. Backend CI also passed migrations, tests, Composer validation, and Pint on MySQL 8.4 at commit `da88693`; see [GitHub Actions run](https://github.com/nadhifmaulana2508/visitin/actions/runs/48005805280).
 - FE reviewed and approved auth contract v1.0.2. Shared V02 remains open until FE integration is verified; V03 also remains blocked on the prospect/customer relationship decision.
 - Known verification gap: CSRF cookie setup is tested, but invalid-CSRF `419` behavior is not exercised because Laravel's test environment disables CSRF verification.

@@ -14,7 +14,7 @@ Visitin is a phone-first installable PWA, not a desktop dashboard. This supersed
 - `composer validate --no-check-publish`: passed; warning remains because no project license has been selected.
 - Laravel migrations: passed against local MariaDB 10.11.16 using the PDO MySQL driver. This does not replace an actual MySQL 8.4 run.
 - `Redocly lint contracts/auth-v1.yaml`: passed with one recommendation warning because the project license is unspecified.
-- Backend CI workflow is configured with MySQL 8.4, but GitHub Actions was not run from this environment.
+- Backend CI passed at commit `da88693` against MySQL 8.4: environment setup, Composer install/validation, MySQL migrations, backend tests, and Pint. [GitHub Actions run](https://github.com/nadhifmaulana2508/visitin/actions/runs/48005805280).
 
 ## FE V01 automated checks (2026-12-08)
 - `npm.cmd test -- --reporter=dot` — passed, 1 test file and 6 tests.
@@ -28,7 +28,7 @@ Visitin is a phone-first installable PWA, not a desktop dashboard. This supersed
 - `composer test` — passed: 18 tests, 95 assertions. Covers the auth response shape, validation, local/testing gate, stateful session login/me/logout, unauthenticated and roleless authorization, error envelopes, credentialed CORS, login throttling, RBAC boundaries, role/permission middleware, active assignment middleware, synthetic branch mapping, and active/expired/future assignment scope.
 - `vendor/bin/pint --test` — passed.
 - `composer validate --no-check-publish` — passed; existing warning: project license has not been selected.
-- `php artisan migrate --force` with `DB_CONNECTION=mysql` and isolated `DB_DATABASE=visitin_v01_test` — passed on local MariaDB 10.11.16. The migration completed for role/permission, synthetic identity, user assignment, and branch master tables. This does not replace a MySQL 8.4 run.
+- `php artisan migrate --force` with `DB_CONNECTION=mysql` and isolated `DB_DATABASE=visitin_v01_test` — passed on local MariaDB 10.11.16. The migration completed for role/permission, synthetic identity, user assignment, and branch master tables.
 - `npx.cmd --yes @redocly/cli lint contracts/auth-v1.yaml` — valid; warnings are the unselected project license and Redocly's generic recommendation that the vendor CSRF-cookie operation list a 4xx response.
 - CSRF cookie endpoint returned 204, set `XSRF-TOKEN`, and returned the approved credentialed CORS headers in a feature test. Invalid token/419 behavior was not exercised because Laravel disables CSRF verification during tests.
-- Backend CI workflow is configured for MySQL 8.4 but has not run remotely. FE browser integration of v1.0.2 remains pending; V02 shared backlog is not marked complete.
+- Backend CI also passed on MySQL 8.4 at commit `da88693`; see [GitHub Actions run](https://github.com/nadhifmaulana2508/visitin/actions/runs/48005805280). FE browser integration of v1.0.2 remains pending; V02 shared backlog is not marked complete.
