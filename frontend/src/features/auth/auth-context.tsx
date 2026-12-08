@@ -20,6 +20,7 @@ export type AuthState =
   | { status: "anonymous" }
   | { status: "authenticated"; user: AuthUser }
   | { status: "expired" }
+  | { status: "unauthorized" }
   | { status: "error"; message: string }
 
 type AuthContextValue = {
@@ -74,6 +75,8 @@ export function AuthProvider({
     } catch (error) {
       if (error instanceof AuthApiError && error.status === 401) {
         setState({ status: readSessionMarker() ? "expired" : "anonymous" })
+      } else if (error instanceof AuthApiError && error.status === 403) {
+        setState({ status: "unauthorized" })
       } else {
         setState({ status: "error", message: errorMessage(error) })
       }

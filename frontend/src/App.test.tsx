@@ -6,6 +6,8 @@ import { ThemeProvider } from "@/components/theme-provider"
 import {
   AUTH_SESSION_MARKER_KEY,
   MOCK_AUTH_USER_KEY,
+  AuthApiError,
+  syntheticUsers,
   type AuthApi,
 } from "@/features/auth/auth-types"
 
@@ -127,6 +129,23 @@ describe("authentication and role navigation", () => {
     expect(screen.queryByRole("heading", { name: "Profil" })).toBeNull()
   })
 
+  it("restores the authenticated UI from the API session after a refresh", async () => {
+    sessionStorage.setItem(AUTH_SESSION_MARKER_KEY, "true")
+    const api: AuthApi = {
+      listDummyUsers: async () => [],
+      login: async () => syntheticUsers[1],
+      me: vi.fn().mockResolvedValue(syntheticUsers[1]),
+      logout: async () => {},
+    }
+    renderApp("/", api)
+
+    expect(
+      await screen.findByRole("navigation", { name: "Navigasi utama" })
+    ).toBeTruthy()
+    expect(await screen.findByText("Demo AO Remedial")).toBeTruthy()
+    expect(api.me).toHaveBeenCalledOnce()
+  })
+
   it("shows an unauthorized state when a role opens another role's route", async () => {
     setMockSession("synthetic-ao-kredit")
     renderApp("/admin/access")
@@ -187,6 +206,32 @@ describe("authentication and role navigation", () => {
     expect(screen.getByText("Layanan sesi tidak tersedia.")).toBeTruthy()
     await user.click(screen.getByRole("button", { name: "Coba lagi" }))
     expect(await screen.findByText("Layanan sesi tidak tersedia.")).toBeTruthy()
+  })
+
+  it("shows an unauthorized session state when the API returns 403", async () => {
+    const unauthorizedApi: AuthApi = {
+      listDummyUsers: async () => [],
+      login: async () => {
+        throw new Error("Login error")
+      },
+      me: async () => {
+        throw new AuthApiError(403, "Forbidden.")
+      },
+      logout: vi.fn().mockResolvedValue(undefined),
+    }
+    const user = userEvent.setup()
+    renderApp("/profile", unauthorizedApi)
+
+    expect(
+      await screen.findByRole("heading", {
+        name: "Akses akun tidak tersedia",
+      })
+    ).toBeTruthy()
+    await user.click(screen.getByRole("button", { name: "Keluar ke login" }))
+    expect(
+      await screen.findByRole("heading", { name: "Masuk ke Visitin" })
+    ).toBeTruthy()
+    expect(unauthorizedApi.logout).toHaveBeenCalledOnce()
   })
 })
 

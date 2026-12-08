@@ -1,8 +1,8 @@
 openapi: 3.1.0
 info:
   title: Visitin Auth API
-  version: 1.0.0
-  description: Approved synthetic dummy-auth contract for local development and tests. Endpoint implementation is tracked separately.
+  version: 1.0.2
+  description: Synthetic dummy-auth contract for local development and tests. Endpoint implementation is tracked separately.
 x-contract-status: approved
 x-client-setup:
   development:
@@ -47,7 +47,8 @@ paths:
       summary: Start a session as a synthetic user
       description: >-
         Available only when APP_ENV is local or testing. First obtain the CSRF
-        cookie. Uses a Sanctum session cookie and never returns a bearer token.
+        cookie and send the first-party Origin or Referer. Uses a Sanctum session
+        cookie and never returns a bearer token.
       operationId: dummyLogin
       requestBody:
         required: true
@@ -70,6 +71,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/AuthUserResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
         '404':
           $ref: '#/components/responses/NotFound'
         '419':
@@ -93,6 +96,8 @@ paths:
                 $ref: '#/components/schemas/AuthUserResponse'
         '401':
           $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
         '429':
           $ref: '#/components/responses/TooManyRequests'
   /auth/logout:
@@ -124,8 +129,6 @@ paths:
       responses:
         '204':
           description: CSRF cookie set
-        '429':
-          $ref: '#/components/responses/TooManyRequests'
 components:
   securitySchemes:
     sessionCookie:
@@ -139,10 +142,8 @@ components:
       properties:
         id:
           type: string
-          enum:
-            - synthetic-ao-kredit
-            - synthetic-ao-remedial
-            - synthetic-administrator
+          description: Stable synthetic key for dummy users; otherwise a string representation of the authenticated account ID.
+          examples: [synthetic-ao-kredit]
         name:
           type: string
           examples: [Demo AO Kredit]
@@ -169,7 +170,18 @@ components:
         data:
           type: array
           items:
-            $ref: '#/components/schemas/AuthUser'
+            $ref: '#/components/schemas/DummyUser'
+    DummyUser:
+      allOf:
+        - $ref: '#/components/schemas/AuthUser'
+        - type: object
+          properties:
+            id:
+              type: string
+              enum:
+                - synthetic-ao-kredit
+                - synthetic-ao-remedial
+                - synthetic-administrator
     ErrorResponse:
       type: object
       required: [message, errors]
@@ -183,6 +195,18 @@ components:
             items:
               type: string
   responses:
+    BadRequest:
+      description: A first-party stateful session is required for dummy login.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Forbidden:
+      description: The authenticated user has no configured application role.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
     Unauthenticated:
       description: No valid authenticated session
       content:

@@ -56,6 +56,7 @@ import {
   SessionExpiredPage,
   SessionLoadingPage,
   UnauthorizedPage,
+  UnauthorizedSessionPage,
 } from "@/features/auth/auth-status-pages"
 import { CurrencyText } from "@/components/shared/currency-text"
 import {
@@ -305,6 +306,13 @@ function ProtectedArea() {
     return (
       <AppShell showBottomNav={false}>
         <SessionExpiredPage />
+      </AppShell>
+    )
+  }
+  if (state.status === "unauthorized") {
+    return (
+      <AppShell showBottomNav={false}>
+        <UnauthorizedSessionPage />
       </AppShell>
     )
   }

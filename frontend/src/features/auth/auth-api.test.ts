@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest"
-import { syntheticUsers } from "@/features/auth/auth-types"
+import { parseUserResponse, syntheticUsers } from "@/features/auth/auth-types"
 import { HttpAuthApi } from "@/features/auth/auth-api"
 
 const csrfUrl = "http://localhost:8000/sanctum/csrf-cookie"
@@ -14,6 +14,18 @@ afterEach(() => {
 })
 
 describe("Auth v1 HTTP adapter", () => {
+  it("accepts generic string IDs from the authenticated user endpoint", () => {
+    expect(
+      parseUserResponse({
+        data: {
+          id: "42",
+          name: "Pengguna Visitin",
+          role: { code: "ao_kredit", label: "AO Kredit" },
+        },
+      }).id
+    ).toBe("42")
+  })
+
   it("loads synthetic users with credentialed, non-cached requests", async () => {
     const fetchMock = vi.fn().mockResolvedValue(
       new Response(JSON.stringify({ data: syntheticUsers }), {

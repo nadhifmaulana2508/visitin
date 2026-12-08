@@ -40,12 +40,6 @@ const roleLabels: Record<AuthRoleCode, string> = {
   ao_remedial: "AO Remedial",
   administrator: "Administrator",
 }
-const userIds = new Set([
-  "synthetic-ao-kredit",
-  "synthetic-ao-remedial",
-  "synthetic-administrator",
-])
-
 export const syntheticUsers: AuthUser[] = [
   {
     id: "synthetic-ao-kredit",
@@ -75,7 +69,7 @@ export function isAuthUser(value: unknown): value is AuthUser {
     return false
 
   return (
-    userIds.has(user.id) &&
+    user.id.length > 0 &&
     role.code in roleLabels &&
     role.label === roleLabels[role.code as AuthRoleCode]
   )
