@@ -24,11 +24,15 @@ Visitin is a phone-first installable PWA, not a desktop dashboard. This supersed
 - Manual visual QA — not run: computer use of Google Chrome was not approved, and the in-app browser host was unavailable. Viewport, visual theme, and keyboard screenshots remain outstanding.
 - PWA install and service-worker checks — not run; assigned to FE V11.
 
-## FE V02 authentication and role navigation (2026-12-08)
-- `npm.cmd test -- --reporter=dot` — passed, 2 test files and 17 tests. Coverage includes synthetic login, the three role menus, protected and unauthorized routes, profile/logout, expired/error states, Auth v1 HTTP request behavior, and retained V01 interactions.
-- `npm.cmd run lint` — passed.
-- `npm.cmd run typecheck` — passed (`tsc -b`).
-- `npm.cmd run build` — passed; Vite production bundle created.
-- `npm.cmd run format` — passed; Prettier reported all TypeScript files formatted.
-- Real BE integration — not run because Auth v1 endpoints are not ready. Mock adapter tests do not count as API integration evidence; V02 remains open.
-- Manual viewport/theme/keyboard QA — not run for this task. FE V01 remains `PENDING_VISUAL_QA`; no visual QA claim is made.
+## BE V02 auth and authorization (2026-12-08)
+- `composer test` — passed: 15 tests, 83 assertions. Covers the auth response shape, validation, local/testing gate, stateful session login/me/logout, unauthenticated and roleless authorization, error envelopes, credentialed CORS, login throttling, RBAC boundaries, and active/expired/future assignment scope.
+- `vendor/bin/pint --test` — passed.
+- `composer validate --no-check-publish` — passed; existing warning: project license has not been selected.
+- `php artisan migrate --force` with `DB_CONNECTION=mysql` and isolated `DB_DATABASE=visitin_v01_test` — passed on local MariaDB 10.11.16. The migration completed for role/permission, synthetic identity, and user assignment tables. This does not replace a MySQL 8.4 run.
+- `npx.cmd --yes @redocly/cli lint contracts/auth-v1.yaml` — valid; warnings are the unselected project license and Redocly's generic recommendation that the vendor CSRF-cookie operation list a 4xx response.
+- CSRF cookie endpoint returned 204, set `XSRF-TOKEN`, and returned the approved credentialed CORS headers in a feature test. Invalid token/419 behavior was not exercised because Laravel disables CSRF verification during tests.
+- Backend CI workflow is configured for MySQL 8.4 but has not run remotely. FE browser integration of v1.0.1 remains pending; V02 shared backlog is not marked complete.
+
+## FE V03 contract draft (2026-12-08)
+- `npx.cmd --yes @redocly/cli lint contracts/prospects-v1.yaml` — valid; one warning remains because the repository has no selected project license.
+- Agent BE reviewed the draft and requested product-owner decisions before approval. No FE V03 UI/API implementation tests have run because implementation is held until the contract is agreed.

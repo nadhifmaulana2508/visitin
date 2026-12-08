@@ -26,12 +26,19 @@ No backend runtime or production deployment has been verified by FE.
 - Database migration passed locally on MariaDB 10.11.16. The workflow's MySQL 8.4 job has not run remotely.
 - Next backend task: V02 dummy auth, RBAC, and assignment scope using the approved auth contract. Shared V01 remains open until FE visual QA is complete.
 
-## 2026-12-08 — FE V02 authentication and role navigation (integration pending)
-- Branch/commit: `codex/fe-v02-auth-role-nav` / `0b84a2d`.
-- Added the login page and development-only synthetic user selector. The development default uses a mock adapter; `VITE_AUTH_MODE=api` selects the Auth v1 HTTP adapter without changing UI components.
-- Added session restoration and expired-session handling, protected routes, role-based bottom navigation for AO Kredit, AO Remedial, and Administrator, profile details, logout, loading/error/unauthorized states.
-- Reused the V01 app shell, theme tokens, shadcn/ui primitives, shared feedback states, and component showcase. Mobile shell remains capped at 480px; no desktop dashboard or sidebar was added.
-- API: implemented against approved `contracts/auth-v1.yaml` v1.0.0. Auth endpoints are not ready in BE, so real API integration is still pending; V02 remains open.
-- Verification: 17 automated tests, lint, typecheck, and production build passed; see `docs/TEST_REPORT.md`.
-- Manual browser QA remains pending for FE V01 and was not used to block this implementation. Shared V01 remains `PENDING_VISUAL_QA`.
-- Next: integrate once BE Auth v1 endpoints and Sanctum/CORS setup are ready; complete V01 visual QA separately.
+## 2026-12-08 — BE V02 auth and authorization (backend complete; FE integration pending)
+- Branch: `codex/backend-v02-auth`.
+- Implemented the FE-approved auth contract v1.0.1: synthetic-user list, validated dummy login, Sanctum session `/me` and logout, JSON error envelope, credentialed exact-origin CORS, and login throttling.
+- Added Spatie role/permission tables and seeded AO Kredit, AO Remedial, and Administrator with least-privilege permissions. Administrator has no customer-data permission.
+- Added `user_assignments` with effective start/end timestamps, external source identifiers, retained history, and an active-at-time query scope.
+- Dummy users are synthetic, use reserved `example.test` emails and random unusable passwords, and are seeded only in local/testing. No frontend files or real integrations were changed.
+- Verification: `composer test` passed (15 tests, 83 assertions); `vendor/bin/pint --test` passed; `composer validate --no-check-publish` passed with the existing missing-license warning.
+- Migrations passed against the isolated `visitin_v01_test` database on local MariaDB 10.11.16. This is not evidence of an actual MySQL 8.4 run; backend CI has not run remotely.
+- FE reviewed and approved auth contract v1.0.1. Shared V02 remains open until FE integration is verified; V03 also remains blocked on the prospect/customer relationship decision.
+- Known verification gap: CSRF cookie setup is tested, but invalid-CSRF `419` behavior is not exercised because Laravel's test environment disables CSRF verification.
+
+## 2026-12-08 — FE V03 Prospect API contract (review in progress)
+- Created draft `contracts/prospects-v1.yaml` v1.0.0 for product catalog, prospect list/search/filter, create, detail/timeline, and restricted updates.
+- Draft defines AO Kredit scope, API-fed product catalogs, and status as read-only in V03. The credit catalog names are Agro, Makaryo, and Mikro as specified; product identifiers remain API-owned.
+- Agent BE reviewed the draft and requested changes. FE incorporated the agreed technical corrections; implementation has not started while product-owner decisions remain open.
+- FE V01 remains `PENDING_VISUAL_QA`; FE V02 remains `PENDING_INTEGRATION`.

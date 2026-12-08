@@ -1,0 +1,413 @@
+openapi: 3.1.0
+info:
+  title: Visitin Prospects API
+  version: 1.0.0
+  description: Draft FE V03 contract for credit, savings, and deposit prospects.
+x-contract-status: proposed
+x-contract-owner: FE
+x-client-setup:
+  requests:
+    credentials: include
+    accept-header: application/json
+    state-changing-header: X-XSRF-TOKEN
+    cache: no-store
+  authorization:
+    roles: [ao_kredit]
+    scope: Own and currently assigned prospects only; enforce on every query and mutation in BE.
+  product-catalog:
+    credit-product-names: [Agro, Makaryo, Mikro]
+    product-code: Opaque identifier returned by the API; FE does not assume business codes.
+    note: All category options come from GET /prospect-products; the UI must not hardcode catalog entries.
+x-proposed-rules:
+  - New prospects are proposed as standalone records without a required customer_id; product-owner confirmation is pending.
+  - New prospects start at status code prospect; status transitions are read-only in V03.
+  - PATCH may edit person_name, phone, organization_name, and notes only while status is prospect.
+  - Category and product are immutable after creation. Follow-up, RAC, pipeline, and closing actions are separate tasks.
+x-open-questions:
+  - Confirm whether prospects may exist without a matched customer record; this is listed in tasks/BLOCKERS.md.
+  - Confirm required fields, phone normalization/validation, and duplicate detection rules.
+  - Confirm edit cutoff and whether category or product can ever be changed after creation.
+  - Confirm product catalog source and available savings/deposit products.
+servers:
+  - url: /api/v1
+    description: Versioned API relative to the configured backend origin from Auth v1.
+security:
+  - sessionCookie: []
+paths:
+  /prospect-products:
+    get:
+      summary: List configured products available for prospect creation
+      operationId: listProspectProducts
+      parameters:
+        - name: category
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/ProspectCategory'
+      responses:
+        '200':
+          description: Active catalog products for the requested category
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProspectProductsResponse'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /prospects:
+    get:
+      summary: Search and list prospects within the authenticated AO Kredit scope
+      operationId: listProspects
+      parameters:
+        - name: category
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/ProspectCategory'
+        - name: search
+          in: query
+          required: false
+          schema:
+            type: string
+            maxLength: 100
+          description: Search person name, organization name, and phone.
+        - name: status
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/ProspectStatusCode'
+        - name: product_id
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: per_page
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 20
+      responses:
+        '200':
+          description: Filtered prospects and pagination metadata
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProspectListResponse'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+    post:
+      summary: Create a prospect in the authenticated AO Kredit scope
+      operationId: createProspect
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProspectCreate'
+      responses:
+        '201':
+          description: Prospect created at the first lifecycle stage
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProspectDetailResponse'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '419':
+          $ref: '#/components/responses/CsrfMismatch'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /prospects/{prospectId}:
+    parameters:
+      - name: prospectId
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      summary: Get a prospect and its activity timeline
+      operationId: getProspect
+      responses:
+        '200':
+          description: Prospect details and newest-first activity timeline
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProspectDetailResponse'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+    patch:
+      summary: Edit allowed fields before the prospect leaves the first lifecycle stage
+      operationId: updateProspect
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProspectUpdate'
+      responses:
+        '200':
+          description: Prospect updated; a timeline activity is appended
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProspectDetailResponse'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '419':
+          $ref: '#/components/responses/CsrfMismatch'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: visitin_session
+  schemas:
+    ProspectCategory:
+      type: string
+      enum: [credit, savings, deposit]
+    ProspectStatusCode:
+      type: string
+      enum: [prospect, follow_up, rac, pipeline, closing, hold, closed]
+      description: Credit may use all listed stages. Savings and deposit use prospect, follow_up, closing, and closed; status is read-only in V03.
+    ProspectStatus:
+      type: object
+      required: [code, label]
+      properties:
+        code:
+          $ref: '#/components/schemas/ProspectStatusCode'
+        label:
+          type: string
+    ProspectProduct:
+      type: object
+      required: [id, code, name, category]
+      properties:
+        id:
+          type: string
+        code:
+          type: string
+          description: Opaque product identifier; exact codes are defined by the backend catalog.
+        name:
+          type: string
+        category:
+          $ref: '#/components/schemas/ProspectCategory'
+    ProspectActivity:
+      type: object
+      required: [id, type, label, summary, actor_name, created_at]
+      properties:
+        id:
+          type: string
+        type:
+          type: string
+          enum: [prospect_created, prospect_updated]
+          description: Stable V03 event key. Later workflow tasks may add event types through a contract update.
+        label:
+          type: string
+        summary:
+          type: string
+        actor_name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+    ProspectSummary:
+      type: object
+      required: [id, category, product, person_name, status, updated_at]
+      properties:
+        id:
+          type: string
+        category:
+          $ref: '#/components/schemas/ProspectCategory'
+        product:
+          $ref: '#/components/schemas/ProspectProduct'
+        person_name:
+          type: string
+        organization_name:
+          type: [string, 'null']
+        phone:
+          type: [string, 'null']
+        status:
+          $ref: '#/components/schemas/ProspectStatus'
+        updated_at:
+          type: string
+          format: date-time
+    ProspectDetail:
+      allOf:
+        - $ref: '#/components/schemas/ProspectSummary'
+        - type: object
+          required: [notes, created_at, activities]
+          properties:
+            notes:
+              type: [string, 'null']
+            created_at:
+              type: string
+              format: date-time
+            activities:
+              type: array
+              items:
+                $ref: '#/components/schemas/ProspectActivity'
+              description: Newest-first activities; mutations append timeline events.
+    ProspectCreate:
+      type: object
+      required: [category, product_id, person_name]
+      additionalProperties: false
+      properties:
+        category:
+          $ref: '#/components/schemas/ProspectCategory'
+        product_id:
+          type: string
+        person_name:
+          type: string
+          minLength: 2
+          maxLength: 150
+        organization_name:
+          type: [string, 'null']
+          maxLength: 150
+        phone:
+          type: [string, 'null']
+          maxLength: 30
+        notes:
+          type: [string, 'null']
+          maxLength: 2000
+    ProspectUpdate:
+      type: object
+      minProperties: 1
+      additionalProperties: false
+      properties:
+        person_name:
+          type: string
+          minLength: 2
+          maxLength: 150
+        organization_name:
+          type: [string, 'null']
+          maxLength: 150
+        phone:
+          type: [string, 'null']
+          maxLength: 30
+        notes:
+          type: [string, 'null']
+          maxLength: 2000
+    ProspectProductsResponse:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProspectProduct'
+    ProspectListResponse:
+      type: object
+      required: [data, meta]
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProspectSummary'
+        meta:
+          $ref: '#/components/schemas/PaginationMeta'
+    ProspectDetailResponse:
+      type: object
+      required: [data]
+      properties:
+        data:
+          $ref: '#/components/schemas/ProspectDetail'
+    PaginationMeta:
+      type: object
+      required: [current_page, per_page, total, last_page]
+      properties:
+        current_page:
+          type: integer
+        per_page:
+          type: integer
+        total:
+          type: integer
+        last_page:
+          type: integer
+    ErrorResponse:
+      type: object
+      required: [message, errors]
+      properties:
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+  responses:
+    Unauthenticated:
+      description: No valid authenticated session.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Forbidden:
+      description: Authenticated role or assignment scope does not allow the action.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    NotFound:
+      description: Prospect is missing or outside the caller's visible scope.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    CsrfMismatch:
+      description: CSRF token is missing or invalid.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    ValidationError:
+      description: Request validation failed.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    TooManyRequests:
+      description: Rate limit exceeded.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'

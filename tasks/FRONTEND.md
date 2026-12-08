@@ -6,6 +6,8 @@
 - [ ] V11 PWA installation and mobile QA
 Read shared backlog and contract before each task. Use mock responses until BE ready.
 
-V01 status: `PENDING_VISUAL_QA`. Implementation remains open until manual visual QA at the required mobile and wider viewports, both themes, and keyboard navigation is verified.
+V01 status: `PENDING_VISUAL_QA`. Keep it open until mobile/wider viewport, theme, and keyboard QA is recorded.
 
-V02 UI and auth adapter are implemented on `codex/fe-v02-auth-role-nav`. V02 remains open until the BE Auth v1 endpoints are available and FE/BE integration tests pass. The mock adapter is the development default; set `VITE_AUTH_MODE=api` to use the contract-backed HTTP adapter. See `docs/DEVELOPMENT_PROGRESS.md`, `docs/TEST_REPORT.md`, and `tasks/HANDOFF.md`.
+V02 status: `PENDING_INTEGRATION`. BE reports Auth v1.0.1 endpoints ready; FE-to-BE integration remains unverified.
+
+V03 contract `contracts/prospects-v1.yaml` v1.0.0 has an Agent BE review with changes requested. Structural changes are incorporated; product-owner decisions are still needed before approval. Do not start feature implementation until the contract is agreed and `tasks/HANDOFF.md` records the decision.
