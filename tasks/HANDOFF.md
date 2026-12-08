@@ -16,7 +16,7 @@ V00 blueprint review completed. FE and BE approved `contracts/auth-v1.yaml` v1.0
 ### Backend V02 — dummy auth, RBAC and assignment scope
 - Status: backend implementation complete; ready for FE integration. Shared V02 remains open pending FE integration.
 - Contract: `contracts/auth-v1.yaml` v1.0.2 approved by FE and BE. FE confirmed that the added `400` (non-stateful dummy login) and `403` (authenticated user without a configured role) do not change the browser flow, and accepted the generic string type for `/auth/me` IDs.
-- Branch/commit: `codex/backend-v02-auth` / `a135c4d` (branch/access middleware); base auth commit `8a78dc1`.
+- Branch/commit: `codex/backend-v02-auth` / latest head `c895b89`; auth and access implementation commits `8a78dc1` and `a135c4d`.
 - Endpoints: `GET /api/v1/auth/dummy-users`, `POST /api/v1/auth/dummy-login`, `GET /api/v1/auth/me`, `POST /api/v1/auth/logout`; Sanctum CSRF endpoint remains at `GET /sanctum/csrf-cookie`.
 - Authorization: Sanctum session for `/me` and `/logout`; dummy routes only in `local/testing`; Spatie `role:`/`permission:` middleware and `assignment:` middleware are registered. Assignment checks require a current matching user assignment; Administrator receives no bypass. `user_assignments` retains history and exposes active-at-time queries.
 - Development base URL: `http://localhost:8000/api/v1`; FE origin `http://localhost:5173`; CSRF URL `http://localhost:8000/sanctum/csrf-cookie`. Send credentials; the browser supplies Origin/Referer.
@@ -24,8 +24,9 @@ V00 blueprint review completed. FE and BE approved `contracts/auth-v1.yaml` v1.0
 - Login response (200): `{"data":{"id":"synthetic-ao-kredit","name":"Demo AO Kredit","role":{"code":"ao_kredit","label":"AO Kredit"}}}`. Authenticated user is `GET /auth/me`; logout is `POST /auth/logout` with the session cookie and CSRF header.
 - Mock fixture: three synthetic users with reserved `example.test` addresses and random unusable passwords; AO Kredit and AO Remedial receive a `BRANCH-DEMO` assignment, Administrator receives none. No real endpoints or credentials.
 - Tests: 18 feature tests / 95 assertions passed, including role/permission and active assignment middleware; Pint, Composer validation and MariaDB migrations passed. Evidence recorded in `docs/TEST_REPORT.md`.
-- Verification gap: local DB is MariaDB 10.11.16; MySQL 8.4 CI passed at commit `da88693`. CSRF rejection (`419`) is handled by Sanctum but not exercised by the Laravel test suite because testing mode disables CSRF verification.
-- Next: FE completes V01 visual QA, then integrates V02 auth against contract v1.0.2.
+- CSRF regression: from `backend/`, run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\csrf-http-regression.ps1`. It passed with `APP_ENV=local` and CSRF middleware active: invalid-token login `419`, valid-token login `200`, authenticated `/auth/me` `200`. It uses a temporary SQLite DB and synthetic seeders; it does not verify browser E2E, MySQL, or production proxies. See `docs/TEST_REPORT.md` for all commands and results.
+- Backend checks: `composer test` - 18 tests / 95 assertions; `vendor/bin/pint --test` - passed; `composer validate --no-check-publish` - passed with the existing missing-license warning. Earlier MySQL 8.4 CI passed at `da88693`.
+- Next: FE completes the browser auth/role-navigation flow against Auth v1.0.2; FE V01 visual QA remains a separate open gate.
 
 ### FE V01 — shared mobile UI foundation
 - Status: implementation is in place; visual QA is pending, so FE V01 remains open.
