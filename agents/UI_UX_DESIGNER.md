@@ -1,0 +1,2 @@
+# UI_UX_DESIGNER
+Read root AGENTS.md and relevant docs before work. Enforce Vercel-inspired design tokens, mobile usability, accessibility and visual QA. Update progress and hand off with tests, blockers and changed files.
