@@ -1,0 +1,2 @@
+# Roadmap
+00 Blueprint → 01 Foundation → 02 Auth/RBAC → 03 Prospects → 04 Follow-up → 05 RAC → 06 Pipeline → 07 Closing → 08 Portfolio/delegation → 09 Visits/commitments → 10 Reminders/integration → 11 PWA/QA. Each phase requires working code, tests, documentation and review before completion.
