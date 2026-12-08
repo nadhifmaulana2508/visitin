@@ -16,7 +16,7 @@ V00 blueprint review completed. FE and BE approved `contracts/auth-v1.yaml` v1.0
 ### Backend V02 — dummy auth, RBAC and assignment scope
 - Status: backend implementation complete; ready for FE integration. Shared V02 remains open pending FE integration.
 - Contract: `contracts/auth-v1.yaml` v1.0.2 approved by FE and BE. FE confirmed that the added `400` (non-stateful dummy login) and `403` (authenticated user without a configured role) do not change the browser flow, and accepted the generic string type for `/auth/me` IDs.
-- Branch/commit: `codex/backend-v02-auth`; commit recorded in the development progress after implementation.
+- Branch/commit: `codex/backend-v02-auth` / `8a78dc1`.
 - Endpoints: `GET /api/v1/auth/dummy-users`, `POST /api/v1/auth/dummy-login`, `GET /api/v1/auth/me`, `POST /api/v1/auth/logout`; Sanctum CSRF endpoint remains at `GET /sanctum/csrf-cookie`.
 - Authorization: Sanctum session for `/me` and `/logout`; dummy routes only in `local/testing`; Spatie roles and least-privilege permissions seeded. Admin has no customer-data permission. `user_assignments` retains history and exposes active-at-time queries.
 - Mock fixture: three synthetic users with reserved `example.test` addresses and random unusable passwords; no real endpoints or credentials.
