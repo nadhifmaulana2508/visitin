@@ -35,7 +35,7 @@ V00 blueprint review completed. FE and BE approved `contracts/auth-v1.yaml` v1.0
 ### FE V02 — authentication and role-based navigation
 - Status: API integration passed. Manual browser E2E/visual QA was not run because Chrome access was blocked; this is recorded separately from FE V01's visual QA gate.
 - Contract: `contracts/auth-v1.yaml` v1.0.2, approved by FE and BE. FE contract copy is synchronized from backend commit `c895b89`.
-- Branch/commit: `codex/fe-v02-auth-role-nav`; initial implementation `0b84a2d`, integration base `a4547d8`, integration follow-up commit recorded after it is created.
+- Branch/commit: `codex/fe-v02-auth-role-nav` / `278cefb` (`feat(frontend): integrate Auth v1.0.2 with backend`); initial implementation `0b84a2d`, handoff base `a4547d8`.
 - Endpoint readiness: all four Auth endpoints and Sanctum CSRF are ready. Production credential login is outside Auth v1; the dummy selector remains development-only.
 - Mock fixture: the three contract-defined synthetic users (`synthetic-ao-kredit`, `synthetic-ao-remedial`, `synthetic-administrator`) stored in the mock adapter's session storage.
 - Adapter switch: development defaults to mock; `VITE_AUTH_MODE=api` selects the HTTP adapter without changing UI components. It uses credentialed Sanctum cookies, CSRF, and `no-store` auth requests.
