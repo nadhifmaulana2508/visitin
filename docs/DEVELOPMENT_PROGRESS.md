@@ -1,0 +1,2 @@
+# Progress
+Phase 00: initial documentation authored. Review pending. Phases 01–11: not started. No runtime or deployment verified. Update per task with date, commit, changes, test evidence, blockers and next task.
