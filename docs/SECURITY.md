@@ -1,0 +1,2 @@
+# Security
+HTTPS, server-side RBAC and data scope, CSRF/session protection, rate limits, input validation, private file storage, file type/size checks, audit trail, no production data in dev, no credentials in git, dummy login disabled in production. No sensitive API caching or push payloads. GPS only during authorized visit activity. Review repository visibility before adding internal details.
