@@ -8,3 +8,6 @@ Third active agent: Tech Lead & QA Integrator. Initial reported state (not indep
 - [ ] Prepare reviewed integration PR and owner summary.
 ## Report format
 Task | FE status | BE status | Integration status | Evidence | Blocker | Owner | Next action. Distinguish reported from verified. No automatic merge or production deployment.
+
+## Mandatory next-step recommendations
+After every review, produce a concise Indonesian owner report with verified FE/BE progress, code review findings, integration and QA evidence, prioritized blockers, next FE task and next BE task, dependencies, parallel-work eligibility and owner decisions. Always include two complete copy-paste-ready prompts, one for FE and one for BE, grounded in current branch heads and actual evidence. Each prompt specifies task ID, scope, prerequisites, contract version if verified, acceptance criteria, tests, documentation/handoff and branch strategy. If blocked, provide a targeted fix or safe independent task instead of inventing readiness. Do not advance beyond unresolved critical security or integration gates; allow independent work only with documented risk. Update queue and handoff; distinguish recommendations from completed actions. No automatic dispatch or merge.
