@@ -1,0 +1,11 @@
+# Visitin frontend consistency standard
+## Foundation gate
+Before feature development, install actual shadcn/ui, Geist, Lucide, Tailwind; implement semantic light/dark/system tokens in globals.css and a shared AppShell. Use neutral zinc, 4px spacing scale, 8px radius, 1px borders, minimal shadow, 36px desktop controls and 44px mobile touch targets. No gradients, glassmorphism, decorative illustrations, excessive cards or oversized titles.
+## Shared components
+components/ui: original shadcn primitives. components/layout: AppShell, AppSidebar, AppHeader, BottomNav, PageContainer. components/shared: PageHeader, DataTable, FilterBar, SearchInput, StatusBadge, EmptyState, ErrorState, LoadingState, ConfirmDialog, FormSection, CurrencyInput, CurrencyText, ActivityTimeline, WorkflowStepper. Feature components compose these; do not duplicate primitives. Use centralized status labels and semantic colors, Indonesian copy, consistent date and IDR formatting with tabular numerals.
+## Page patterns
+List: shared header, primary action, search/filter toolbar, table on desktop and readable list on mobile, pagination. Detail: shared header, identity summary, relevant actions, sections and timeline. Form: shared labels, validation, spacing, cancel/save placement, sticky mobile action if needed. Dashboard: actionable tasks and compact metrics, not BI. Desktop collapsible sidebar; mobile bottom navigation; consistent safe areas. RAC/pipeline/closing use the same prospect lifecycle stepper.
+## Quality gate
+Build a development-only component showcase with all shared states before feature pages. Verify 360/390/768/1024/1440px, light/dark, keyboard navigation, focus, contrast, loading/empty/error/offline, long labels and currency values. No horizontal page overflow. Reuse tokens instead of hardcoded colors or ad hoc spacing. Any new shared pattern must be documented and reviewed before use. Record screenshots and actual lint/typecheck/build results. Do not mark a page complete without visual and functional QA.
+## Ownership
+FE owns visual system; BE owns business logic and API. Both coordinate contract changes. This is a proposed implementation standard, not evidence of completed UI.
