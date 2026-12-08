@@ -24,13 +24,13 @@ Visitin is a phone-first installable PWA, not a desktop dashboard. This supersed
 - Manual visual QA — not run: computer use of Google Chrome was not approved, and the in-app browser host was unavailable. Viewport, visual theme, and keyboard screenshots remain outstanding.
 - PWA install and service-worker checks — not run; assigned to FE V11.
 
-## FE V02 authentication and role navigation (2026-12-08)
+## FE V02 initial implementation checks (2026-12-08)
 - `npm.cmd test -- --reporter=dot` — passed, 2 test files and 17 tests. Coverage includes synthetic login, the three role menus, protected and unauthorized routes, profile/logout, expired/error states, Auth v1 HTTP request behavior, and retained V01 interactions.
 - `npm.cmd run lint` — passed.
 - `npm.cmd run typecheck` — passed (`tsc -b`).
 - `npm.cmd run build` — passed; Vite production bundle created.
 - `npm.cmd run format` — passed; Prettier reported all TypeScript files formatted.
-- Real BE integration — not run because Auth v1 endpoints are not ready. Mock adapter tests do not count as API integration evidence; V02 remains open.
+- Real BE integration at initial implementation — not run because Auth v1 endpoints were not ready at that time. The live integration follow-up is recorded below.
 - Manual viewport/theme/keyboard QA — not run for this task. FE V01 remains `PENDING_VISUAL_QA`; no visual QA claim is made.
 
 ### V02 live API integration update (2026-12-08)
@@ -42,3 +42,13 @@ Visitin is a phone-first installable PWA, not a desktop dashboard. This supersed
 - Runtime used an isolated temporary SQLite database because the backend worktree's local `.env` selects SQLite. No existing database or application data was changed. The BE's recorded MySQL 8.4 CI result remains separate evidence.
 - Administrator least privilege — passed in `AuthApiTest::test_permissions_follow_role_boundaries_and_admin_has_no_customer_scope()`: no prospects or portfolio customer permissions and no branch assignment. FE role navigation and route guards passed the existing automated UI tests.
 - Browser E2E and manual visual QA — not run. The browser access host reported unavailable, and automatic review rejected access to the open Google Chrome window. FE V01 remains `PENDING_VISUAL_QA`; V02 API integration is verified, with no visual QA claim.
+
+### Browser QA attempt and FE check rerun (2026-12-08; branch `codex/fe-v02-auth-role-nav`, commit `895cc95`)
+- Browser provider inventory returned no browser and `The browser access host is unavailable`; creating an in-app browser tab for `http://localhost:5173` failed with the same blocker.
+- Server probes passed: FE `GET http://localhost:5173/` returned `200`; BE dummy-user endpoint returned `200` with three synthetic users. These are availability checks, not browser-flow evidence.
+- Role login, `/auth/me` refresh, role navigation, logout, invalid-session/403 UI, all viewport widths, themes, keyboard/focus, safe-area spacing, and 44 px touch targets are **not run in browser**. No screenshots or recordings were captured. See `docs/FE_V01_V02_BROWSER_QA.md` for the evidence matrix and reproduction steps.
+- `npm.cmd test -- --reporter=dot` — passed, 2 test files and 20 tests.
+- `npm.cmd run lint` — passed.
+- `npm.cmd run typecheck` — passed (`tsc -b`).
+- `npm.cmd run build` — passed; Vite production bundle created.
+- PWA install, manifest, and service-worker checks — not run; these remain outside this QA result.

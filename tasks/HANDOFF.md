@@ -1,7 +1,7 @@
 # FE/BE coordination
 Two active agents only; other role documents are reference competencies. Owner coordinates decisions. Use separate feature branches/worktrees and integrate via reviewed PRs. Agree request/response/status/validation before parallel implementation. FE owns frontend; BE owns backend. Shared contracts require both to review. Each handoff records task ID, contract version, branch/commit, endpoint readiness, mock fixture, tests, blockers and next action. A task is done only after FE, BE and integration tests pass. No automatic agent messaging is assumed.
 ## Current handoff
-V00 blueprint review completed. FE and BE approved `contracts/auth-v1.yaml` v1.0.2. Backend V02 is ready on `codex/backend-v02-auth` at `c895b89`. FE V02 live API integration is verified. FE V01 remains `PENDING_VISUAL_QA` because Chrome visual review was blocked. The Prospects v1 contract on `codex/fe-v03-prospects` is still `proposed`; do not begin V03 feature code until the approved contract and owner decisions are recorded.
+V00 blueprint review completed. FE and BE approved `contracts/auth-v1.yaml` v1.0.2. Backend V02 is ready on `codex/backend-v02-auth` at `c895b89`. FE V02 live API integration is verified. Browser QA was attempted again on FE commit `895cc95`; the browser host remains unavailable, so FE V01 is still `PENDING_VISUAL_QA` and V02 browser E2E remains unverified. Evidence and reproduction steps are in `docs/FE_V01_V02_BROWSER_QA.md`. The Prospects v1 contract on `codex/fe-v03-prospects` is still `proposed`; do not begin V03 feature code until the approved contract and owner decisions are recorded.
 
 ### Backend V01 — foundation
 - Status: backend portion complete; no feature endpoints are exposed yet.
@@ -29,16 +29,16 @@ V00 blueprint review completed. FE and BE approved `contracts/auth-v1.yaml` v1.0
 - Contract version/endpoints: not applicable to the app shell; Auth v1.0.2 is the approved FE/BE contract.
 - Endpoint readiness/mock fixture: BE V02 auth endpoints are ready and FE integration passed. Contract uses synthetic string IDs, a nested `role.code`, and a `200` dummy-login response containing the authenticated user. `capabilities` is not exposed.
 - Tests: 6 UI tests, lint, typecheck, and production build passed; see `docs/TEST_REPORT.md`.
-- Blocker: Browser host is unavailable and automatic review rejected access to the open Chrome window, so no manual viewport/theme/keyboard visual QA was captured. FE V01 remains `PENDING_VISUAL_QA`.
-- Next action: complete visual QA for FE V01 when browser access is available; V02 API integration is already verified.
+- Blocker: Browser provider inventory was empty; the host reported unavailable and creating an in-app tab failed. No viewport/theme/keyboard/safe-area/touch-target screenshots were captured. See `docs/FE_V01_V02_BROWSER_QA.md`. FE V01 remains `PENDING_VISUAL_QA`.
+- Next action: complete visual QA for FE V01 when browser access or a device/emulator is available; V02 API integration is already verified.
 
 ### FE V02 — authentication and role-based navigation
-- Status: API integration passed. Manual browser E2E/visual QA was not run because Chrome access was blocked; this is recorded separately from FE V01's visual QA gate.
+- Status: API integration passed. Browser E2E/visual QA was not run because the browser access host is unavailable; no browser pass is claimed.
 - Contract: `contracts/auth-v1.yaml` v1.0.2, approved by FE and BE. FE contract copy is synchronized from backend commit `c895b89`.
 - Branch/commit: `codex/fe-v02-auth-role-nav` / `278cefb` (`feat(frontend): integrate Auth v1.0.2 with backend`); initial implementation `0b84a2d`, handoff base `a4547d8`.
 - Endpoint readiness: all four Auth endpoints and Sanctum CSRF are ready. Production credential login is outside Auth v1; the dummy selector remains development-only.
 - Mock fixture: the three contract-defined synthetic users (`synthetic-ao-kredit`, `synthetic-ao-remedial`, `synthetic-administrator`) stored in the mock adapter's session storage.
 - Adapter switch: development defaults to mock; `VITE_AUTH_MODE=api` selects the HTTP adapter without changing UI components. It uses credentialed Sanctum cookies, CSRF, and `no-store` auth requests.
-- Tests: FE 20 tests, lint, typecheck, build, and format passed. Live HTTP smoke passed for all three roles, repeated `/me`, logout/401, roleless 403, and invalid CSRF 419. See `docs/TEST_REPORT.md`.
+- Tests: FE 20 tests, lint, typecheck, and build passed on commit `895cc95`. Live HTTP smoke passed for all three roles, repeated `/me`, logout/401, roleless 403, and invalid CSRF 419. Browser role flows and V01 visual checks remain not run; see `docs/TEST_REPORT.md` and `docs/FE_V01_V02_BROWSER_QA.md`.
 - Admin boundary: backend least-privilege test confirms Administrator has no prospects/portfolio customer permission and no branch assignment; there is no FE or BE admin customer-data bypass.
-- Next action: V02 API integration is verified; finish V01 visual QA independently. V03 remains blocked because `contracts/prospects-v1.yaml` is still `proposed` with product-owner rules unresolved.
+- Next action: API integration is verified, but repeat the three-role flow and error states in a browser when access is available. Finish V01 visual QA independently. V03 remains blocked because `contracts/prospects-v1.yaml` is still `proposed` with product-owner rules unresolved.
