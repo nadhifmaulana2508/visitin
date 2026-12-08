@@ -1,0 +1,2 @@
+# Integration
+Mock identity provider supplies employee identity and active assignment. Mock management provider supplies delegation and portfolio mapping; consumes activity results. Mock credit provider links pipeline reference; no analysis duplication. Mock banking provider verifies account opening, realization and payments. Define interfaces before adapters. Use external IDs, idempotency, retries, incremental sync and audit. Real endpoints, credentials and contracts are intentionally omitted.
