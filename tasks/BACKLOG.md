@@ -1,5 +1,5 @@
 # Backlog
-- [ ] V00 Review blueprint and unresolved decisions
+- [x] V00 Review blueprint and unresolved decisions
 - [ ] V01 Initialize Laravel, React, MySQL, shadcn and CI
 - [ ] V02 Dummy auth, RBAC, scope and responsive shell
 - [ ] V03 Credit and funding prospects
