@@ -17,3 +17,16 @@ erDiagram
  CUSTOMERS ||--o{ CUSTOMER_VISITS : visited
  CUSTOMER_VISITS ||--o{ PAYMENT_COMMITMENTS : records
 ```
+
+## Conditional RAC revision (2026-12-08; supersedes conflicting earlier scope)
+```mermaid
+erDiagram
+ CREDIT_PRODUCTS ||--o{ RAC_VERSIONS : defines
+ RAC_VERSIONS ||--o{ RAC_TIERS : contains
+ RAC_TIERS ||--o{ RAC_PRODUCT_RULES : configures
+ RAC_PARAMETERS ||--o{ RAC_PRODUCT_RULES : references
+ PROSPECTS ||--o{ RAC_ASSESSMENTS : assessed
+ RAC_TIERS ||--o{ RAC_ASSESSMENTS : applied
+ RAC_ASSESSMENTS ||--o{ RAC_ASSESSMENT_DETAILS : contains
+ PROSPECTS ||--o{ CREDIT_PIPELINES : converts
+```
