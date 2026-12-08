@@ -1,0 +1,2 @@
+# Frontend agent — mandatory UI consistency
+Read ../AGENTS.md, ../docs/PRD.md, ../docs/DESIGN_SYSTEM.md and ../docs/FRONTEND_STANDARDS.md before implementing any page. Own frontend only. Build shared shell and primitives before feature pages. Use real shadcn/ui components and semantic CSS tokens. Reuse existing components; no page-specific visual systems. Coordinate API contract with BE before implementation. Test mobile/desktop and both themes. Record visual QA and test evidence. Never claim implementation complete without verification.
