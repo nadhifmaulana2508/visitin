@@ -16,7 +16,7 @@ V00 blueprint review completed. FE and BE approved `contracts/auth-v1.yaml` v1.0
 ### Backend V02 — dummy auth, RBAC and assignment scope
 - Status: backend implementation complete; ready for FE integration. Shared V02 remains open pending FE integration.
 - Contract: `contracts/auth-v1.yaml` v1.0.2 approved by FE and BE. FE confirmed that the added `400` (non-stateful dummy login) and `403` (authenticated user without a configured role) do not change the browser flow, and accepted the generic string type for `/auth/me` IDs.
-- Branch/commit: `codex/backend-v02-auth` / latest head `c895b89`; auth and access implementation commits `8a78dc1` and `a135c4d`.
+- Branch/commit: `codex/backend-v02-auth` / CSRF regression commit `e7c85aa` (V02 implementation base `c895b89`).
 - Endpoints: `GET /api/v1/auth/dummy-users`, `POST /api/v1/auth/dummy-login`, `GET /api/v1/auth/me`, `POST /api/v1/auth/logout`; Sanctum CSRF endpoint remains at `GET /sanctum/csrf-cookie`.
 - Authorization: Sanctum session for `/me` and `/logout`; dummy routes only in `local/testing`; Spatie `role:`/`permission:` middleware and `assignment:` middleware are registered. Assignment checks require a current matching user assignment; Administrator receives no bypass. `user_assignments` retains history and exposes active-at-time queries.
 - Development base URL: `http://localhost:8000/api/v1`; FE origin `http://localhost:5173`; CSRF URL `http://localhost:8000/sanctum/csrf-cookie`. Send credentials; the browser supplies Origin/Referer.
