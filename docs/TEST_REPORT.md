@@ -1,0 +1,2 @@
+# Test report
+Not run: application implementation has not started. Required: role isolation, prospect creation, repeated follow-up, RAC pass/fail, unique pipeline, verified and duplicate closing, funding, delegation, portfolio scope, visit upload/location, commitments, reminders, API export, responsive themes, PWA, lint/typecheck/build and backend tests. Record actual commands and results.
