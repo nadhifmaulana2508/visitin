@@ -1,3 +1,4 @@
+import { useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { Button } from "@/components/ui/button"
 import {
@@ -68,6 +69,48 @@ export function UnauthorizedPage() {
         onClick={() => navigate("/", { replace: true })}
       >
         Kembali ke beranda
+      </Button>
+    </div>
+  )
+}
+
+export function UnauthorizedSessionPage() {
+  const navigate = useNavigate()
+  const { logout } = useAuth()
+  const [error, setError] = useState("")
+  const [pending, setPending] = useState(false)
+
+  async function handleLogout() {
+    setError("")
+    setPending(true)
+    try {
+      await logout()
+      navigate("/login", { replace: true })
+    } catch {
+      setError("Sesi tidak dapat dikeluarkan. Periksa koneksi lalu coba lagi.")
+    } finally {
+      setPending(false)
+    }
+  }
+
+  return (
+    <div className="space-y-4">
+      <div className="space-y-2">
+        <h1 className="text-xl font-semibold tracking-tight">
+          Akses akun tidak tersedia
+        </h1>
+        <PermissionState description="Sesi ini tidak memiliki peran yang dapat membuka Visitin. Keluar untuk kembali ke login." />
+      </div>
+      {error && (
+        <ErrorState title="Logout belum berhasil" description={error} />
+      )}
+      <Button
+        variant="outline"
+        className="min-h-11 w-full"
+        onClick={() => void handleLogout()}
+        disabled={pending}
+      >
+        {pending ? "Mengeluarkan sesi…" : "Keluar ke login"}
       </Button>
     </div>
   )

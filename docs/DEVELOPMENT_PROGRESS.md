@@ -26,7 +26,7 @@ No backend runtime or production deployment has been verified by FE.
 - Database migration passed locally on MariaDB 10.11.16. The workflow's MySQL 8.4 job has not run remotely.
 - Next backend task: V02 dummy auth, RBAC, and assignment scope using the approved auth contract. Shared V01 remains open until FE visual QA is complete.
 
-## 2026-12-08 — FE V02 authentication and role navigation (integration pending)
+## 2026-12-08 — FE V02 authentication and role navigation (initial implementation)
 - Branch/commit: `codex/fe-v02-auth-role-nav` / `0b84a2d`.
 - Added the login page and development-only synthetic user selector. The development default uses a mock adapter; `VITE_AUTH_MODE=api` selects the Auth v1 HTTP adapter without changing UI components.
 - Added session restoration and expired-session handling, protected routes, role-based bottom navigation for AO Kredit, AO Remedial, and Administrator, profile details, logout, loading/error/unauthorized states.
@@ -34,4 +34,14 @@ No backend runtime or production deployment has been verified by FE.
 - API: implemented against approved `contracts/auth-v1.yaml` v1.0.0. Auth endpoints are not ready in BE, so real API integration is still pending; V02 remains open.
 - Verification: 17 automated tests, lint, typecheck, and production build passed; see `docs/TEST_REPORT.md`.
 - Manual browser QA remains pending for FE V01 and was not used to block this implementation. Shared V01 remains `PENDING_VISUAL_QA`.
-- Next: integrate once BE Auth v1 endpoints and Sanctum/CORS setup are ready; complete V01 visual QA separately.
+- This initial implementation used Auth v1.0.0 and mock responses; the integration follow-up below records the updated contract and live API verification.
+
+## 2026-12-08 — FE V02 Auth v1.0.2 API integration
+- Branch: `codex/fe-v02-auth-role-nav`, based on implementation commit `a4547d8`; backend source: `codex/backend-v02-auth` at `c895b89`.
+- Synchronized the FE copy of `contracts/auth-v1.yaml` with the approved v1.0.2 contract. The HTTP adapter accepts generic non-empty string IDs from `/auth/me`, and a backend `403` now renders a dedicated unauthorized-session state with logout recovery. The mock adapter remains available and is still the development default.
+- Started the backend against an isolated temporary SQLite database and the FE at the exact handoff origins: API `http://localhost:8000/api/v1`, CSRF `http://localhost:8000/sanctum/csrf-cookie`, FE `http://localhost:5173`.
+- Live API smoke passed for AO Kredit, AO Remedial, and Administrator: CSRF setup, login `200`, repeated `/auth/me` session reads, logout, and subsequent `/auth/me` `401`. Invalid CSRF returned `419`; unauthenticated `/auth/me` returned `401`; an authenticated user without a configured role returned `403`.
+- Administrator least privilege was verified by backend `AuthApiTest::test_permissions_follow_role_boundaries_and_admin_has_no_customer_scope()` in the passing BE suite: Administrator has access-management/audit permissions, no prospects/portfolio customer permissions, and no branch assignment.
+- Verification: FE `npm.cmd test -- --reporter=dot` (20 tests), lint, typecheck, build, and format passed. BE `composer test` passed (18 tests/95 assertions), Pint passed, and Composer validation passed with the existing missing-license warning.
+- Browser visual QA could not run: the browser access host was unavailable and automatic review rejected access to the open Chrome window. No viewport/theme/keyboard visual QA is claimed. V01 remains `PENDING_VISUAL_QA`; V02 API integration is verified.
+- Next: V03 is blocked on the Prospects v1 contract being marked approved. The current V03 handoff still records v1.0.0 as `proposed` with product-owner rules unresolved; do not infer those rules from the draft.

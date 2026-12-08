@@ -32,3 +32,13 @@ Visitin is a phone-first installable PWA, not a desktop dashboard. This supersed
 - `npm.cmd run format` — passed; Prettier reported all TypeScript files formatted.
 - Real BE integration — not run because Auth v1 endpoints are not ready. Mock adapter tests do not count as API integration evidence; V02 remains open.
 - Manual viewport/theme/keyboard QA — not run for this task. FE V01 remains `PENDING_VISUAL_QA`; no visual QA claim is made.
+
+### V02 live API integration update (2026-12-08)
+- FE contract synchronized to approved Auth v1.0.2 from BE commit `c895b89`; API origin and CSRF URL match `tasks/HANDOFF.md`.
+- `npm.cmd test -- --reporter=dot` — passed, 2 files and 20 tests, including generic `/auth/me` string IDs, API session restoration after refresh, and the 403 unauthorized-session UI state.
+- `npm.cmd run lint`, `npm.cmd run typecheck`, `npm.cmd run build`, and `npm.cmd run format` — passed.
+- `composer test` — passed, 18 backend tests and 95 assertions. `vendor/bin/pint --test` passed. `composer validate --no-check-publish` passed with the existing warning that no license is specified.
+- Live HTTP smoke against the running Laravel app — passed for AO Kredit, AO Remedial, and Administrator: dummy-user list, CSRF cookie, login `200`, repeated `/auth/me` reads with the same cookie, logout followed by `401`, unauthenticated `/auth/me` `401`, invalid CSRF `419`, and authenticated roleless `/auth/me` `403`.
+- Runtime used an isolated temporary SQLite database because the backend worktree's local `.env` selects SQLite. No existing database or application data was changed. The BE's recorded MySQL 8.4 CI result remains separate evidence.
+- Administrator least privilege — passed in `AuthApiTest::test_permissions_follow_role_boundaries_and_admin_has_no_customer_scope()`: no prospects or portfolio customer permissions and no branch assignment. FE role navigation and route guards passed the existing automated UI tests.
+- Browser E2E and manual visual QA — not run. The browser access host reported unavailable, and automatic review rejected access to the open Google Chrome window. FE V01 remains `PENDING_VISUAL_QA`; V02 API integration is verified, with no visual QA claim.
