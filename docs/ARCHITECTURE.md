@@ -1,0 +1,2 @@
+# Architecture
+Laravel REST API + MySQL, React TypeScript/Vite + shadcn/ui/Tailwind, TanStack Query/Table, React Hook Form/Zod, Sanctum, Spatie permissions, queue/scheduler, Vite PWA/Workbox. Modular monolith with identity, prospect, RAC, pipeline, closing, portfolio, delegation, visits, reminders and integrations. Separate mock adapters for identity, management, credit processing and banking. Online-first; cache static assets only.
