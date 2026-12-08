@@ -1,0 +1,2 @@
+# Visitin V2
+Mobile-first AO workspace. Documentation-first development. Start with [AGENTS.md](AGENTS.md), [PRD](docs/PRD.md), and [Backlog](tasks/BACKLOG.md). This repository currently contains planning documents, not a deployed application. All integrations and data must be synthetic during development.
