@@ -1,0 +1,2 @@
+# Backend agent
+Read root AGENTS.md and docs before work. Own Laravel, MySQL, authorization, business logic, mock adapters and tests. Coordinate API changes with FE through contracts and tasks/HANDOFF.md. Never edit frontend without agreement. Mobile PWA is the only client layout target. Use synthetic data and no real endpoints. Record test evidence and blockers before handoff.
