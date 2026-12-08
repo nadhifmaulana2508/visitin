@@ -3,3 +3,7 @@ Not run: application implementation has not started. Required: role isolation, p
 
 ## Mobile PWA scope (2026-12-08)
 Visitin is a phone-first installable PWA, not a desktop dashboard. This supersedes any earlier desktop layout requirements. Use a single mobile app shell, compact app bar, bottom navigation, safe-area insets, mobile list rows, full-screen detail/forms and bottom sheets for filters/actions. No desktop sidebar or desktop-specific dashboard/table layouts. On wider screens retain the same mobile shell centered with a proposed max width of 480px. Use actual shadcn/ui primitives with Vercel-inspired tokens, light/dark/system, minimum 44px touch targets, keyboard-safe forms, standalone manifest and online-first service worker caching static assets only. Test Android/iOS installation and mobile viewport behavior; do not claim installation support until verified.
+
+
+## Conditional RAC revision (2026-12-08; supersedes conflicting earlier scope)
+New acceptance tests (not run): zero follow-ups blocked; one valid follow-up permits credit details; invalid amount rejected; configured eligible product at each tier boundary and immediately above/below; ineligible product bypass; above maximum bypass; missing configuration fails closed; amount/product edit invalidates stale RAC; direct API bypass rejected; cross-assignment access rejected; duplicate pipeline prevented; FE dynamic stepper/form and API error states; integration and visual QA. Use private business fixtures or synthetic public fixtures.
