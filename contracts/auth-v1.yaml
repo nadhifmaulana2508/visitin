@@ -1,0 +1,215 @@
+openapi: 3.1.0
+info:
+  title: Visitin Auth API
+  version: 1.0.0
+  description: Approved synthetic dummy-auth contract for local development and tests. Endpoint implementation is tracked separately.
+x-contract-status: approved
+x-client-setup:
+  development:
+    frontend-origin: http://localhost:5173
+    api-base-url: http://localhost:8000/api/v1
+    csrf-cookie-url: http://localhost:8000/sanctum/csrf-cookie
+    note: Use localhost consistently; configure SANCTUM_STATEFUL_DOMAINS for both dev origins and enable credentialed CORS for the exact frontend origin.
+  requests:
+    credentials: include
+    accept-header: application/json
+    origin-header: The browser supplies Origin or Referer automatically; the frontend must not set these headers manually.
+    state-changing-header: X-XSRF-TOKEN
+  session:
+    cookie-name: visitin_session
+    production: HttpOnly, Secure, SameSite=Lax
+    csrf-cookie: XSRF-TOKEN is readable by the frontend and sent back as X-XSRF-TOKEN.
+    site: Frontend and API must share the same top-level site for Sanctum SPA session auth.
+servers:
+  - url: /api/v1
+    description: Versioned API relative to the configured API origin.
+paths:
+  /auth/dummy-users:
+    get:
+      security: []
+      summary: List synthetic users available for local dummy login
+      description: Available only when APP_ENV is local or testing; otherwise return 404.
+      operationId: listDummyUsers
+      responses:
+        '200':
+          description: Synthetic users
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DummyUsersResponse'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /auth/dummy-login:
+    post:
+      security: []
+      summary: Start a session as a synthetic user
+      description: >-
+        Available only when APP_ENV is local or testing. First obtain the CSRF
+        cookie. Uses a Sanctum session cookie and never returns a bearer token.
+      operationId: dummyLogin
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [user_id]
+              properties:
+                user_id:
+                  type: string
+                  enum:
+                    - synthetic-ao-kredit
+                    - synthetic-ao-remedial
+                    - synthetic-administrator
+      responses:
+        '200':
+          description: Session established
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthUserResponse'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '419':
+          $ref: '#/components/responses/CsrfMismatch'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /auth/me:
+    get:
+      summary: Return the authenticated user
+      operationId: getCurrentUser
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: Authenticated user
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthUserResponse'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /auth/logout:
+    post:
+      summary: End the authenticated session
+      operationId: logout
+      security:
+        - sessionCookie: []
+      responses:
+        '204':
+          description: Session invalidated
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '419':
+          $ref: '#/components/responses/CsrfMismatch'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /sanctum/csrf-cookie:
+    servers:
+      - url: /
+        description: Root server, outside the versioned API base path.
+    get:
+      security: []
+      summary: Set the CSRF cookie before state-changing requests
+      description: >-
+        Laravel Sanctum endpoint. The frontend sends credentials and the
+        X-XSRF-TOKEN header on state-changing requests.
+      operationId: getCsrfCookie
+      responses:
+        '204':
+          description: CSRF cookie set
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: visitin_session
+  schemas:
+    AuthUser:
+      type: object
+      required: [id, name, role]
+      properties:
+        id:
+          type: string
+          enum:
+            - synthetic-ao-kredit
+            - synthetic-ao-remedial
+            - synthetic-administrator
+        name:
+          type: string
+          examples: [Demo AO Kredit]
+        role:
+          type: object
+          required: [code, label]
+          properties:
+            code:
+              type: string
+              enum: [ao_kredit, ao_remedial, administrator]
+            label:
+              type: string
+              enum: [AO Kredit, AO Remedial, Administrator]
+    AuthUserResponse:
+      type: object
+      required: [data]
+      properties:
+        data:
+          $ref: '#/components/schemas/AuthUser'
+    DummyUsersResponse:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/AuthUser'
+    ErrorResponse:
+      type: object
+      required: [message, errors]
+      properties:
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+  responses:
+    Unauthenticated:
+      description: No valid authenticated session
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    NotFound:
+      description: Resource unavailable in this environment or not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    CsrfMismatch:
+      description: CSRF token is missing or invalid
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    ValidationError:
+      description: Request validation failed
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    TooManyRequests:
+      description: Rate limit exceeded
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'

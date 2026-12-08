@@ -1,0 +1,70 @@
+name: Backend
+
+on:
+  push:
+    paths:
+      - "backend/**"
+      - ".github/workflows/backend.yml"
+  pull_request:
+    paths:
+      - "backend/**"
+      - ".github/workflows/backend.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_DATABASE: visitin_test
+          MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping --host=127.0.0.1 --user=root"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+    env:
+      APP_ENV: testing
+      DB_CONNECTION: mysql
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_DATABASE: visitin_test
+      DB_USERNAME: root
+      DB_PASSWORD: ""
+      CACHE_STORE: array
+      QUEUE_CONNECTION: sync
+      SESSION_DRIVER: array
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.5"
+          extensions: mbstring, pdo_mysql
+          coverage: none
+      - name: Prepare environment
+        working-directory: backend
+        run: cp .env.example .env
+      - name: Install dependencies
+        working-directory: backend
+        run: composer install --no-interaction --prefer-dist --no-progress
+      - name: Generate application key
+        working-directory: backend
+        run: php artisan key:generate --force
+      - name: Validate Composer metadata
+        working-directory: backend
+        run: composer validate --no-check-publish
+      - name: Run MySQL migrations
+        working-directory: backend
+        run: php artisan migrate --force
+      - name: Run tests
+        working-directory: backend
+        run: composer test
+      - name: Check PHP formatting
+        working-directory: backend
+        run: vendor/bin/pint --test

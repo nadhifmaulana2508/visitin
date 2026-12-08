@@ -1,5 +1,5 @@
 # BE queue
-- [ ] V01 Laravel/MySQL foundation
+- [x] V01 Laravel/MySQL foundation
 - [ ] V02 Auth and authorization
 - [ ] V03–V07 Prospect, follow-up, RAC, pipeline, verified closing APIs
 - [ ] V08–V10 Portfolio, delegation, visits, commitments, reminders and export
