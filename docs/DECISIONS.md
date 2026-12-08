@@ -1,0 +1,2 @@
+# Decisions
+Confirmed: three new credit products Agro, Makaryo, Mikro; five-stage credit lifecycle; funding without RAC; operational PWA; shadcn/Vercel UI; external management owns delegation/mapping; external credit system owns analysis and decisions. Proposed: Laravel/React/MySQL, mock-first development, role-scoped workspace. Pending: official RAC thresholds and deviation, product codes, actual API contracts, monitoring cadence, photo/location policy, retention, rejection/cancellation authority. Do not invent official rules.
