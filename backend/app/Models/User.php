@@ -42,4 +42,12 @@ class User extends Authenticatable
     {
         return $this->assignments()->activeAt($at ?? now());
     }
+
+    public function hasActiveAssignment(string $type, string $externalId, ?\DateTimeInterface $at = null): bool
+    {
+        return $this->activeAssignments($at)
+            ->where('assignment_type', $type)
+            ->where('external_id', $externalId)
+            ->exists();
+    }
 }

@@ -29,10 +29,11 @@ No backend runtime or production deployment has been verified by FE.
 ## 2026-12-08 — BE V02 auth and authorization (backend complete; FE integration pending)
 - Branch/commit: `codex/backend-v02-auth` / `8a78dc1`.
 - Implemented the FE-approved auth contract v1.0.2: synthetic-user list, validated dummy login, Sanctum session `/me` and logout, JSON error envelope, credentialed exact-origin CORS, and login throttling.
-- Added Spatie role/permission tables and seeded AO Kredit, AO Remedial, and Administrator with least-privilege permissions. Administrator has no customer-data permission.
+- Added the branch master with a synthetic development fixture, Spatie role/permission tables, and seeded AO Kredit, AO Remedial, and Administrator with least-privilege permissions. AO users receive only the synthetic demo-branch assignment; Administrator has no customer-data permission or branch assignment.
 - Added `user_assignments` with effective start/end timestamps, external source identifiers, retained history, and an active-at-time query scope.
+- Registered role, permission, and record-assignment middleware. Assignment middleware denies access without a current matching assignment; collection endpoints must scope their query from the user's active assignments.
 - Dummy users are synthetic, use reserved `example.test` emails and random unusable passwords, and are seeded only in local/testing. No frontend files or real integrations were changed.
-- Verification: `composer test` passed (15 tests, 83 assertions); `vendor/bin/pint --test` passed; `composer validate --no-check-publish` passed with the existing missing-license warning.
-- Migrations passed against the isolated `visitin_v01_test` database on local MariaDB 10.11.16. This is not evidence of an actual MySQL 8.4 run; backend CI has not run remotely.
+- Verification: `composer test` passed (18 tests, 95 assertions); `vendor/bin/pint --test` passed; `composer validate --no-check-publish` passed with the existing missing-license warning.
+- Migrations, including the branch master, passed against the isolated `visitin_v01_test` database on local MariaDB 10.11.16. This is not evidence of an actual MySQL 8.4 run; backend CI has not run remotely.
 - FE reviewed and approved auth contract v1.0.2. Shared V02 remains open until FE integration is verified; V03 also remains blocked on the prospect/customer relationship decision.
 - Known verification gap: CSRF cookie setup is tested, but invalid-CSRF `419` behavior is not exercised because Laravel's test environment disables CSRF verification.

@@ -27,6 +27,8 @@ For the local FE origin, set `FRONTEND_ORIGIN=http://localhost:5173` and keep th
 
 Dummy users use reserved `example.test` addresses, have random unusable passwords, and are never seeded in production. The API does not return email addresses, passwords, bearer tokens, or permission lists.
 
+The `branches` master table stores code, name, and active status; local/testing seeding creates only the synthetic `BRANCH-DEMO` row. Protect future business routes with `auth:sanctum`, then Spatie's `permission:` or `role:` middleware and `assignment:{type},{routeParameter}`. For collection routes, filter the query with `User::activeAssignments()`; never treat a role as a substitute for record assignment.
+
 ## Checks
 
 - `composer test`

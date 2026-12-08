@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Branch;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -29,6 +30,19 @@ class DummyUserSeeder extends Seeder
             ]);
             $user->save();
             $user->syncRoles([$definition['role']]);
+
+            $branchCode = $definition['branch_code'] ?? null;
+
+            if ($branchCode !== null
+                && Branch::query()->where('code', $branchCode)->exists()
+                && ! $user->hasActiveAssignment('branch', $branchCode)) {
+                $user->assignments()->create([
+                    'assignment_type' => 'branch',
+                    'source' => 'visitin-demo',
+                    'external_id' => $branchCode,
+                    'starts_at' => now(),
+                ]);
+            }
         }
     }
 }

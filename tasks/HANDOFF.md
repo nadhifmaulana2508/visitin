@@ -18,9 +18,12 @@ V00 blueprint review completed. FE and BE approved `contracts/auth-v1.yaml` v1.0
 - Contract: `contracts/auth-v1.yaml` v1.0.2 approved by FE and BE. FE confirmed that the added `400` (non-stateful dummy login) and `403` (authenticated user without a configured role) do not change the browser flow, and accepted the generic string type for `/auth/me` IDs.
 - Branch/commit: `codex/backend-v02-auth` / `8a78dc1`.
 - Endpoints: `GET /api/v1/auth/dummy-users`, `POST /api/v1/auth/dummy-login`, `GET /api/v1/auth/me`, `POST /api/v1/auth/logout`; Sanctum CSRF endpoint remains at `GET /sanctum/csrf-cookie`.
-- Authorization: Sanctum session for `/me` and `/logout`; dummy routes only in `local/testing`; Spatie roles and least-privilege permissions seeded. Admin has no customer-data permission. `user_assignments` retains history and exposes active-at-time queries.
-- Mock fixture: three synthetic users with reserved `example.test` addresses and random unusable passwords; no real endpoints or credentials.
-- Tests: 15 feature tests / 83 assertions passed; Pint, Composer validation and MariaDB migrations passed. Evidence recorded in `docs/TEST_REPORT.md`.
+- Authorization: Sanctum session for `/me` and `/logout`; dummy routes only in `local/testing`; Spatie `role:`/`permission:` middleware and `assignment:` middleware are registered. Assignment checks require a current matching user assignment; Administrator receives no bypass. `user_assignments` retains history and exposes active-at-time queries.
+- Development base URL: `http://localhost:8000/api/v1`; FE origin `http://localhost:5173`; CSRF URL `http://localhost:8000/sanctum/csrf-cookie`. Send credentials; the browser supplies Origin/Referer.
+- Login request: `POST /auth/dummy-login`, `Accept: application/json`, `Content-Type: application/json`, body `{"user_id":"synthetic-ao-kredit"}` after fetching the CSRF cookie.
+- Login response (200): `{"data":{"id":"synthetic-ao-kredit","name":"Demo AO Kredit","role":{"code":"ao_kredit","label":"AO Kredit"}}}`. Authenticated user is `GET /auth/me`; logout is `POST /auth/logout` with the session cookie and CSRF header.
+- Mock fixture: three synthetic users with reserved `example.test` addresses and random unusable passwords; AO Kredit and AO Remedial receive a `BRANCH-DEMO` assignment, Administrator receives none. No real endpoints or credentials.
+- Tests: 18 feature tests / 95 assertions passed, including role/permission and active assignment middleware; Pint, Composer validation and MariaDB migrations passed. Evidence recorded in `docs/TEST_REPORT.md`.
 - Blockers: local MariaDB is not MySQL 8.4; CI's MySQL 8.4 job has not run. CSRF rejection (`419`) is handled by Sanctum but not exercised by the Laravel test suite because testing mode disables CSRF verification.
 - Next: FE completes V01 visual QA, then integrates V02 auth against contract v1.0.2.
 

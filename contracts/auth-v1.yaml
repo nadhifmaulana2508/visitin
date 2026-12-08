@@ -3,7 +3,7 @@ info:
   title: Visitin Auth API
   version: 1.0.2
   description: Synthetic dummy-auth contract for local development and tests. Endpoint implementation is tracked separately.
-x-contract-status: review
+x-contract-status: approved
 x-client-setup:
   development:
     frontend-origin: http://localhost:5173

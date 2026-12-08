@@ -2,9 +2,11 @@
 
 namespace Tests\Feature;
 
+use App\Models\Branch;
 use App\Models\Role;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Route;
 use Tests\TestCase;
 
 class AuthApiTest extends TestCase
@@ -152,6 +154,19 @@ class AuthApiTest extends TestCase
             ->assertJsonPath('message', 'This action is unauthorized.');
     }
 
+    public function test_branch_master_is_seeded_with_a_synthetic_development_branch(): void
+    {
+        $branch = Branch::query()->where('code', 'BRANCH-DEMO')->firstOrFail();
+
+        $this->assertSame('Demo Branch', $branch->name);
+        $this->assertTrue($branch->is_active);
+        $this->assertCount(2, $branch->assignments()->get());
+        $this->assertFalse(User::query()
+            ->where('synthetic_key', 'synthetic-administrator')
+            ->firstOrFail()
+            ->hasActiveAssignment('branch', $branch->code));
+    }
+
     public function test_dummy_login_is_rate_limited(): void
     {
         $this->withHeader('Origin', 'http://localhost:5173');
@@ -185,6 +200,52 @@ class AuthApiTest extends TestCase
         $this->assertTrue($administrator->hasPermissionTo('audit.view'));
         $this->assertFalse($administrator->hasPermissionTo('prospects.view.assigned'));
         $this->assertFalse($administrator->hasPermissionTo('portfolio.view.assigned'));
+    }
+
+    public function test_role_and_permission_middleware_enforce_the_assigned_role(): void
+    {
+        Route::get('/api/v1/_test/rac', fn () => response()->json(['allowed' => true]))
+            ->middleware(['auth:sanctum', 'permission:rac.manage']);
+        Route::get('/api/v1/_test/kredit-only', fn () => response()->json(['allowed' => true]))
+            ->middleware(['auth:sanctum', 'role:ao_kredit']);
+
+        $aoKredit = User::query()->where('synthetic_key', 'synthetic-ao-kredit')->firstOrFail();
+        $aoRemedial = User::query()->where('synthetic_key', 'synthetic-ao-remedial')->firstOrFail();
+
+        $this->actingAs($aoKredit)->getJson('/api/v1/_test/rac')->assertOk();
+        $this->actingAs($aoRemedial)->getJson('/api/v1/_test/rac')->assertForbidden();
+        $this->actingAs($aoKredit)->getJson('/api/v1/_test/kredit-only')->assertOk();
+        $this->actingAs($aoRemedial)->getJson('/api/v1/_test/kredit-only')->assertForbidden();
+    }
+
+    public function test_assignment_middleware_allows_only_users_with_a_current_matching_assignment(): void
+    {
+        Route::get('/api/v1/_test/portfolio/{accountId}', fn (string $accountId) => response()->json(['id' => $accountId]))
+            ->middleware(['auth:sanctum', 'permission:portfolio.view.assigned', 'assignment:portfolio,accountId']);
+
+        $owner = User::query()->where('synthetic_key', 'synthetic-ao-kredit')->firstOrFail();
+        $otherUser = User::query()->where('synthetic_key', 'synthetic-ao-remedial')->firstOrFail();
+        $assignment = $owner->assignments()->create([
+            'assignment_type' => 'portfolio',
+            'source' => 'synthetic',
+            'external_id' => 'account-1001',
+            'starts_at' => now()->subDay(),
+        ]);
+
+        $this->actingAs($owner)
+            ->getJson('/api/v1/_test/portfolio/account-1001')
+            ->assertOk()
+            ->assertJsonPath('id', 'account-1001');
+
+        $this->actingAs($otherUser)
+            ->getJson('/api/v1/_test/portfolio/account-1001')
+            ->assertForbidden();
+
+        $assignment->update(['ends_at' => now()->subSecond()]);
+
+        $this->actingAs($owner)
+            ->getJson('/api/v1/_test/portfolio/account-1001')
+            ->assertForbidden();
     }
 
     public function test_active_assignments_include_current_only_and_preserve_history(): void
