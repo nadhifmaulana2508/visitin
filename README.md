@@ -1,2 +1,5 @@
 # Visitin V2
 Mobile-first AO workspace. Documentation-first development. Start with [AGENTS.md](AGENTS.md), [PRD](docs/PRD.md), and [Backlog](tasks/BACKLOG.md). This repository currently contains planning documents, not a deployed application. All integrations and data must be synthetic during development.
+
+## Mobile PWA scope (2026-12-08)
+Visitin is a phone-first installable PWA, not a desktop dashboard. This supersedes any earlier desktop layout requirements. Use a single mobile app shell, compact app bar, bottom navigation, safe-area insets, mobile list rows, full-screen detail/forms and bottom sheets for filters/actions. No desktop sidebar or desktop-specific dashboard/table layouts. On wider screens retain the same mobile shell centered with a proposed max width of 480px. Use actual shadcn/ui primitives with Vercel-inspired tokens, light/dark/system, minimum 44px touch targets, keyboard-safe forms, standalone manifest and online-first service worker caching static assets only. Test Android/iOS installation and mobile viewport behavior; do not claim installation support until verified.
