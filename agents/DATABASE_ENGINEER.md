@@ -1,0 +1,2 @@
+# DATABASE_ENGINEER
+Read root AGENTS.md and relevant docs before work. Own migrations, relationships, indexes, synthetic seeds, transactional integrity and safe rollback. Update progress and hand off with tests, blockers and changed files.
