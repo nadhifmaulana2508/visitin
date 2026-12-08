@@ -27,7 +27,7 @@ No backend runtime or production deployment has been verified by FE.
 - Next backend task: V02 dummy auth, RBAC, and assignment scope using the approved auth contract. Shared V01 remains open until FE visual QA is complete.
 
 ## 2026-12-08 — BE V02 auth and authorization (backend complete; FE integration pending)
-- Branch/commit: `codex/backend-v02-auth` / `8a78dc1`.
+- Branch/commit: `codex/backend-v02-auth` / `a135c4d` (branch/access middleware); base auth commit `8a78dc1`.
 - Implemented the FE-approved auth contract v1.0.2: synthetic-user list, validated dummy login, Sanctum session `/me` and logout, JSON error envelope, credentialed exact-origin CORS, and login throttling.
 - Added the branch master with a synthetic development fixture, Spatie role/permission tables, and seeded AO Kredit, AO Remedial, and Administrator with least-privilege permissions. AO users receive only the synthetic demo-branch assignment; Administrator has no customer-data permission or branch assignment.
 - Added `user_assignments` with effective start/end timestamps, external source identifiers, retained history, and an active-at-time query scope.
