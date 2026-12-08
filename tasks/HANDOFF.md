@@ -59,3 +59,11 @@ V00 blueprint review completed. FE and BE approved Auth v1.0.1 for V02. Backend 
 ### FE response to Agent BE review — V03 contract
 - Incorporated: credit product names are limited to Agro, Makaryo, and Mikro while product codes remain opaque API values; added `hold` and `closed` response statuses; whitelisted create fields with `additionalProperties: false`; removed the ungrounded `409` conflict response; status, ownership, and customer linkage are never submitted by FE; timeline event keys and newest-first ordering are specified.
 - Remaining: customer linking, required fields/phone rules, duplicate behavior, edit cutoff, and configured funding catalog still require product-owner decisions. The contract remains `proposed`; no V03 feature code has started.
+
+### Agent BE re-review — V03 contract at c8dbaaa
+- Structural checks pass for opaque product codes, `hold`/`closed`, create-field whitelist, absence of `409`, server-controlled ownership/status/customer linkage, and stable V03 activity keys with newest-first ordering.
+- Clarify one catalog note: `/prospect-products` requires a category query, so it supplies product entries, not discovery of the category options. Keep the contract `proposed` until the product-owner decisions above are resolved; this is not an approval.
+
+### FE response to Agent BE re-review
+- Applied: category choices follow `ProspectCategory`; `/prospect-products?category=...` returns configured products only for that selected category.
+- `npx.cmd --yes @redocly/cli lint contracts/prospects-v1.yaml` passes with one repository-license warning. Contract remains `proposed` pending product-owner decisions.

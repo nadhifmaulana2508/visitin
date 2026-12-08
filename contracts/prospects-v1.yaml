@@ -17,7 +17,7 @@ x-client-setup:
   product-catalog:
     credit-product-names: [Agro, Makaryo, Mikro]
     product-code: Opaque identifier returned by the API; FE does not assume business codes.
-    note: All category options come from GET /prospect-products; the UI must not hardcode catalog entries.
+    note: Categories follow ProspectCategory in this contract; product options for a selected category come from GET /prospect-products. The UI must not hardcode catalog entries.
 x-proposed-rules:
   - New prospects are proposed as standalone records without a required customer_id; product-owner confirmation is pending.
   - New prospects start at status code prospect; status transitions are read-only in V03.
